@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.2.0
 
 - **A welcome when you run `databox` on its own.** In a terminal, the bare command now shows the Databox logo, a welcome line with the version and the first command to run, above the usual help. The logo sweeps in where the terminal has colour. Nothing changes off a terminal: piped and scripted output is the help alone, as before, and `databox --help` and `databox help` are unchanged. `NO_COLOR` draws the logo without colour or animation, a terminal narrower than 77 columns gets the welcome text without the logo, and `DATABOX_NO_BANNER=1` turns the whole intro off.
 
