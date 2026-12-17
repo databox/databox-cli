@@ -13,6 +13,8 @@ databox --version
 
 This installs the `databox` command. Requires Node.js 18 or later.
 
+Run `databox` on its own in a terminal for a welcome and the list of commands. Set `DATABOX_NO_BANNER=1` to skip the logo and welcome; scripts and pipes never see them.
+
 ## How It Fits Together
 
 A **data source** holds **datasets**. You push rows into a dataset, then build custom **metrics** on it.
