@@ -58,8 +58,7 @@ export abstract class BaseCommand<T extends typeof Command = typeof Command> ext
   }
 
   /**
-   * Whether the CLI's own output may use colour. That output has none today, so this is the
-   * switch any colour added later must check. oclif colours its error marker separately; see
+   * Whether the CLI's own output may use colour. oclif colours its error marker separately; see
    * colorEnabled().
    */
   protected get color(): boolean {

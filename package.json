@@ -19,6 +19,7 @@
     "bin": "databox",
     "dirname": "databox",
     "commands": "./lib/commands",
+    "helpClass": "./lib/help",
     "plugins": [
       "@oclif/plugin-help"
     ],

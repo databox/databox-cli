@@ -11,8 +11,7 @@ export type OutputFormat = typeof OUTPUT_FORMATS[number]
 
 /**
  * Whether the CLI's own output may be coloured: off under --no-color or a non-empty NO_COLOR
- * (https://no-color.org). That output has no colour today, so nothing calls this yet; any
- * colour added later must check it.
+ * (https://no-color.org). Any colour the CLI adds must check it, as the welcome banner does.
  *
  * oclif's red error marker is separate. oclif decides it with supports-color 8, which honours
  * `--no-color` in argv, FORCE_COLOR, and a non-TTY stream, but not NO_COLOR.

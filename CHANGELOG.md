@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- **A welcome when you run `databox` on its own.** In a terminal, the bare command now shows the Databox logo, a welcome line with the version and the first command to run, above the usual help. The logo sweeps in where the terminal has colour. Nothing changes off a terminal: piped and scripted output is the help alone, as before, and `databox --help` and `databox help` are unchanged. `NO_COLOR` draws the logo without colour or animation, a terminal narrower than 77 columns gets the welcome text without the logo, and `DATABOX_NO_BANNER=1` turns the whole intro off.
+
 ## 1.1.0
 
 - **New: `metric data`** loads a metric's values over a date range (`--from`, `--to`, `--granularity daily|weekly|monthly|quarterly|yearly|allTime`), optionally broken down with `--dimension-id` and filtered with `--filters`. It works for every kind of metric, including integration metrics (pass `--source-id` for those). The platform may sync the metric first, so a first call can take about two minutes; a `Sync:` line on stderr, or `syncInfo` (`{status, lastSyncedAt, message}`) in `--json`, says how current the values are. See [Reading Metric Values](https://github.com/databox/databox-cli#reading-metric-values).
