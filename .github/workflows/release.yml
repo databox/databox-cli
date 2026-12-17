@@ -1,0 +1,67 @@
+name: Release
+
+# Publishes databox-cli to npm via npm Trusted Publishing (OIDC).
+# No NPM_TOKEN secret is needed: npm trusts this exact file
+# (databox/databox-cli, .github/workflows/release.yml).
+# Renaming this file breaks publishing until the npm trusted publisher is recreated.
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  test:
+    uses: ./.github/workflows/test.yml
+
+  publish:
+    needs: test
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write # required for npm OIDC trusted publishing
+    steps:
+      - name: "Checkout"
+        uses: actions/checkout@v4
+
+      - name: "Setup Node"
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22.x'
+          cache: 'npm'
+          registry-url: 'https://registry.npmjs.org'
+
+      # Trusted publishing needs npm >= 11.5.1; Node 22 ships with npm 10.
+      - name: "Upgrade npm"
+        run: npm install -g npm@latest
+
+      - name: "Check tag matches package.json version"
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          PKG_VERSION=$(node -p "require('./package.json').version")
+          if [ "${TAG#v}" != "$PKG_VERSION" ]; then
+            echo "::error::Release tag $TAG does not match package.json version $PKG_VERSION"
+            exit 1
+          fi
+
+      - name: "Installing dependencies"
+        run: npm ci
+
+      # Pre-releases (e.g. 1.2.0-beta.1) go to the "next" dist-tag, not "latest".
+      # prepack runs clean + build + oclif manifest, so no separate build step is needed.
+      - name: "Publish to npm"
+        env:
+          PRERELEASE: ${{ github.event.release.prerelease }}
+        run: |
+          if [ "$PRERELEASE" = "true" ]; then
+            npm publish --access public --tag next
+          else
+            npm publish --access public
+          fi
